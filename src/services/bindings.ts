@@ -422,7 +422,9 @@ export type IVerge_Deserialize = {
   enable_auto_delay_detection?: boolean | null
   /**  自动检测当前节点延迟的间隔（分钟） */
   auto_delay_detection_interval_minutes?: number | null
+  /**  是否自动刷新订阅服务器列表 */
   enable_auto_subscription_refresh?: boolean | null
+  /**  自动刷新订阅服务器列表的间隔（分钟） */
   auto_subscription_refresh_interval_minutes?: number | null
   enable_builtin_enhanced?: boolean | null
   proxy_layout_column?: number | null
@@ -514,7 +516,9 @@ export type IVerge_Serialize = {
   enable_auto_delay_detection: boolean | null
   /**  自动检测当前节点延迟的间隔（分钟） */
   auto_delay_detection_interval_minutes: number | null
+  /**  是否自动刷新订阅服务器列表 */
   enable_auto_subscription_refresh: boolean | null
+  /**  自动刷新订阅服务器列表的间隔（分钟） */
   auto_subscription_refresh_interval_minutes: number | null
   enable_builtin_enhanced: boolean | null
   proxy_layout_column: number | null
