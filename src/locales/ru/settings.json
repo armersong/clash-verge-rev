@@ -417,6 +417,8 @@
         "autoLogClean": "Автоматическая очистка логов",
         "autoDelayDetection": "Автоматическое измерение задержки",
         "autoDelayDetectionInterval": "Интервал автоматического измерения задержки",
+        "autoSelectStrategy": "Стратегия автовыбора",
+        "autoSelectRegions": "Предпочтительные регионы",
         "autoSubscriptionRefresh": "Auto Subscription Refresh",
         "autoSubscriptionRefreshInterval": "Auto Subscription Refresh Interval",
         "defaultLatencyTest": "URL для теста задержки",
@@ -426,6 +428,8 @@
         "autoCloseConnections": "Закрывать установленные соединения при изменении выбора группы прокси или режима прокси",
         "enableBuiltinEnhanced": "Обработка совместимости для файла конфигурации",
         "autoDelayDetection": "Периодически проверяет задержку текущего узла в фоновом режиме",
+        "autoSelectStrategy": "Стратегия выбора узла при автоматическом измерении задержки: самый быстрый узел в целом или только среди предпочтительных регионов",
+        "autoSelectRegions": "При региональной стратегии кандидатами становятся только узлы, чьи названия совпадают с выбранными регионами",
         "autoSubscriptionRefresh": "Periodically refresh the subscription server list to get new servers",
         "defaultLatencyTest": "Используется только для тестирования HTTP-запросов клиента и не влияет на файл конфигурации"
       },
@@ -436,6 +440,22 @@
         "autoLogClean": {
           "never": "Никогда не очищать",
           "retainDays": "Хранить {{n}} дней"
+        },
+        "autoSelectStrategy": {
+          "fastest": "Самый быстрый",
+          "region": "Самый быстрый в регионе"
+        },
+        "autoSelectRegions": {
+          "hk": "Гонконг",
+          "tw": "Тайвань",
+          "jp": "Япония",
+          "sg": "Сингапур",
+          "us": "США",
+          "kr": "Корея",
+          "uk": "Великобритания",
+          "de": "Германия",
+          "au": "Австралия",
+          "ca": "Канада"
         }
       }
     },

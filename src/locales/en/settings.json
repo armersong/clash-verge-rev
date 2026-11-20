@@ -417,6 +417,8 @@
         "autoLogClean": "Auto Log Clean",
         "autoDelayDetection": "Auto Delay Detection",
         "autoDelayDetectionInterval": "Auto Delay Detection Interval",
+        "autoSelectStrategy": "Auto Select Strategy",
+        "autoSelectRegions": "Preferred Regions",
         "autoSubscriptionRefresh": "Auto Subscription Refresh",
         "autoSubscriptionRefreshInterval": "Auto Subscription Refresh Interval",
         "defaultLatencyTest": "Default Latency Test",
@@ -426,6 +428,8 @@
         "autoCloseConnections": "Terminate established connections when the proxy group selection or proxy mode changes",
         "enableBuiltinEnhanced": "Compatibility handling for the configuration file",
         "autoDelayDetection": "Periodically test the current node latency in the background",
+        "autoSelectStrategy": "Node selection strategy for auto delay detection: the fastest node overall, or the fastest node within the preferred regions",
+        "autoSelectRegions": "Only nodes whose names match the selected regions are considered under the region strategy",
         "autoSubscriptionRefresh": "Periodically refresh the subscription server list to get new servers",
         "defaultLatencyTest": "Used for HTTP client request testing only and won't make a difference to the configuration file"
       },
@@ -436,6 +440,22 @@
         "autoLogClean": {
           "never": "Never Clean",
           "retainDays": "Retain {{n}} Days"
+        },
+        "autoSelectStrategy": {
+          "fastest": "Fastest",
+          "region": "Fastest in Region"
+        },
+        "autoSelectRegions": {
+          "hk": "Hong Kong",
+          "tw": "Taiwan",
+          "jp": "Japan",
+          "sg": "Singapore",
+          "us": "United States",
+          "kr": "Korea",
+          "uk": "United Kingdom",
+          "de": "Germany",
+          "au": "Australia",
+          "ca": "Canada"
         }
       }
     },

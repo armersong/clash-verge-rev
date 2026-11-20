@@ -292,20 +292,17 @@ pub async fn refresh_all_remote_subscriptions() -> Result<bool> {
     let targets: Vec<(String, String, Option<PrfOption>)> = {
         let profiles = Config::profiles().await;
         let data = profiles.latest_arc();
-        data.items
-            .as_ref()
-            .map(|items| {
-                items
-                    .iter()
-                    .filter(|item| item.itype.as_ref().is_some_and(|itype| itype == "remote"))
-                    .filter_map(|item| {
-                        let uid = item.uid.clone()?;
-                        let url = item.url.clone()?;
-                        Some((uid, url, item.option.clone()))
-                    })
-                    .collect()
-            })
-            .unwrap_or_default()
+        data.items.as_ref().map_or_default(|items| {
+            items
+                .iter()
+                .filter(|item| item.itype.as_ref().is_some_and(|itype| itype == "remote"))
+                .filter_map(|item| {
+                    let uid = item.uid.clone()?;
+                    let url = item.url.clone()?;
+                    Some((uid, url, item.option.clone()))
+                })
+                .collect()
+        })
     };
 
     if targets.is_empty() {
@@ -343,10 +340,81 @@ pub async fn refresh_all_remote_subscriptions() -> Result<bool> {
     Ok(refreshed_count == 0 && failed_count > 0)
 }
 
+/// 自动选节点策略: 全局最快
+const AUTO_SELECT_STRATEGY_FASTEST: &str = "fastest";
+
+/// 自动选节点策略: 偏好地区内最快
+const AUTO_SELECT_STRATEGY_REGION: &str = "region";
+
+/// 地区策略的地区定义: (地区 ID, 节点名称匹配关键词)。
+/// 匹配大小写不敏感；ASCII 关键词要求前后为非字母数字边界，
+/// 避免 "us" 误匹配 "busy" 这类子串。
+const PROXY_REGIONS: &[(&str, &[&str])] = &[
+    ("hk", &["hk", "hkg", "hongkong", "hong kong", "香港"]),
+    ("tw", &["tw", "taiwan", "taoyuan", "taipei", "台湾"]),
+    ("jp", &["jp", "japan", "tokyo", "sapporo", "osaka", "日本", "东京"]),
+    ("sg", &["sg", "singapore", "新加坡"]),
+    ("us", &["us", "usa", "united states", "美国"]),
+    ("kr", &["kr", "korea", "seoul", "韩国", "首尔"]),
+    (
+        "uk",
+        &["uk", "gb", "united kingdom", "britain", "london", "英国", "伦敦"],
+    ),
+    ("de", &["de", "germany", "frankfurt", "munich", "德国", "法兰克福"]),
+    (
+        "au",
+        &["au", "australia", "sydney", "melbourne", "澳大利亚", "澳洲", "悉尼"],
+    ),
+    ("ca", &["ca", "canada", "toronto", "vancouver", "加拿大", "多伦多"]),
+];
+
+/// 判断节点名称是否匹配某个地区 ID
+fn name_matches_region(name: &str, region_id: &str) -> bool {
+    let Some(keywords) = PROXY_REGIONS
+        .iter()
+        .find_map(|(id, keywords)| (*id == region_id).then_some(keywords))
+    else {
+        return false;
+    };
+
+    let lower = name.to_lowercase();
+    keywords.iter().any(|keyword| {
+        if keyword.is_ascii() {
+            lower.match_indices(keyword).any(|(i, matched)| {
+                let before_ok = i == 0 || !lower.as_bytes()[i - 1].is_ascii_alphanumeric();
+                let end = i + matched.len();
+                let after_ok = end >= lower.len() || !lower.as_bytes()[end].is_ascii_alphanumeric();
+                before_ok && after_ok
+            })
+        } else {
+            lower.contains(keyword)
+        }
+    })
+}
+
 /// 自动选择最佳代理节点
-/// 遍历所有代理组，选择延迟最低的节点
+/// 按配置的策略遍历所有代理组：
+/// - fastest: 选择延迟最低的节点
+/// - region: 仅在偏好地区内选择延迟最低的节点（无匹配时回退到全部节点）
 pub async fn auto_select_best_proxies() -> Result<()> {
     logging!(info, Type::Config, "[自动选优] 开始自动选择最佳代理节点");
+
+    let (strategy, regions) = {
+        let verge = Config::verge().await.latest_arc();
+        (
+            verge
+                .auto_select_strategy
+                .as_deref()
+                .unwrap_or(AUTO_SELECT_STRATEGY_FASTEST)
+                .to_string(),
+            verge.auto_select_regions.clone().unwrap_or_default(),
+        )
+    };
+
+    let region_mode = strategy == AUTO_SELECT_STRATEGY_REGION && !regions.is_empty();
+    if strategy == AUTO_SELECT_STRATEGY_REGION && regions.is_empty() {
+        logging!(warn, Type::Config, "[自动选优] 地区策略未选择任何地区，按最快策略处理");
+    }
 
     let proxies_data: Proxies = match handle::Handle::mihomo().get_proxies().await {
         Ok(p) => p,
@@ -370,26 +438,48 @@ pub async fn auto_select_best_proxies() -> Result<()> {
             continue;
         }
 
+        // 地区策略：把候选节点限定在偏好地区内
+        let candidates: Vec<std::string::String> = if region_mode {
+            let matched: Vec<std::string::String> = all_proxies
+                .iter()
+                .filter(|name| regions.iter().any(|r| name_matches_region(name, r)))
+                .cloned()
+                .collect();
+            if matched.is_empty() {
+                logging!(
+                    warn,
+                    Type::Config,
+                    "[自动选优] 组 {} 没有匹配地区的节点，回退到全部节点",
+                    group_name
+                );
+                all_proxies.clone()
+            } else {
+                matched
+            }
+        } else {
+            all_proxies.clone()
+        };
+
         let now_proxy = group_data.now.as_deref().unwrap_or_default();
 
         // Find the best proxy by checking delay history
-        let best_proxy = find_best_proxy_from_history(&proxies_data, all_proxies, now_proxy);
+        let best_proxy = find_best_proxy_from_history(&proxies_data, &candidates, now_proxy);
 
-        if let Some(best) = best_proxy {
-            if best != now_proxy {
-                logging!(
-                    info,
-                    Type::Config,
-                    "[自动选优] 组 {} 切换: {} -> {}",
-                    group_name,
-                    now_proxy,
-                    best
-                );
-                if let Err(err) = switch_proxy_node(group_name, &best, false).await {
-                    logging!(warn, Type::Config, "[自动选优] 组 {} 切换失败: {err:#}", group_name);
-                }
-                switched_count += 1;
+        if let Some(best) = best_proxy
+            && best != now_proxy
+        {
+            logging!(
+                info,
+                Type::Config,
+                "[自动选优] 组 {} 切换: {} -> {}",
+                group_name,
+                now_proxy,
+                best
+            );
+            if let Err(err) = switch_proxy_node(group_name, &best, false).await {
+                logging!(warn, Type::Config, "[自动选优] 组 {} 切换失败: {err:#}", group_name);
             }
+            switched_count += 1;
         }
     }
 
@@ -400,51 +490,55 @@ pub async fn auto_select_best_proxies() -> Result<()> {
 
 /// 从延迟历史记录中找到最佳代理
 /// 规则：
-/// 1. 如果当前服务器在搜索结果中且延迟小于500ms，不切换
-/// 2. 只有当前服务器不在结果中或延迟>=500ms时才切换到延迟更低的服务器
+/// 1. 如果当前服务器仍是候选且延迟小于500ms，不切换
+/// 2. 否则切换到候选中延迟最低的服务器
+///
+/// 地区策略下候选已被限定在偏好地区内：当前服务器即使延迟低，
+/// 只要不在候选（地区）内也会切换
 fn find_best_proxy_from_history<'a>(
     proxies_data: &'a Proxies,
-    all_proxies: &'a [std::string::String],
+    candidates: &'a [std::string::String],
     current_proxy: &str,
 ) -> Option<std::string::String> {
     const KEEP_CURRENT_DELAY_THRESHOLD_MS: u16 = 500;
 
-    // First, check if current proxy is still valid (exists in results and delay < 500ms)
-    if let Some(current_info) = proxies_data.proxies.get(current_proxy) {
-        if let Some(history) = current_info.history.last() {
-            if history.delay > 0 && history.delay < KEEP_CURRENT_DELAY_THRESHOLD_MS {
-                // Current proxy is working well, keep it
-                logging!(
-                    debug,
-                    Type::Config,
-                    "[自动选优] 当前服务器 {} 延迟 {}ms < 500ms，保持不变",
-                    current_proxy,
-                    history.delay
-                );
-                return None;
-            }
-        }
+    // First, check if current proxy is still a valid candidate with a good delay
+    if candidates.iter().any(|name| name == current_proxy)
+        && let Some(current_info) = proxies_data.proxies.get(current_proxy)
+        && let Some(history) = current_info.history.last()
+        && history.delay > 0
+        && history.delay < KEEP_CURRENT_DELAY_THRESHOLD_MS
+    {
+        // Current proxy is working well, keep it
+        logging!(
+            debug,
+            Type::Config,
+            "[自动选优] 当前服务器 {} 延迟 {}ms < 500ms，保持不变",
+            current_proxy,
+            history.delay
+        );
+        return None;
     }
 
-    // Current proxy is not available or delay >= 500ms, find the best one
+    // Current proxy is not a candidate or delay >= 500ms, find the best one
     let mut best_proxy: Option<(std::string::String, u16)> = None;
 
-    for proxy_name in all_proxies {
+    for proxy_name in candidates {
         // Get the proxy's delay history
-        if let Some(proxy_info) = proxies_data.proxies.get(proxy_name) {
-            if let Some(history) = proxy_info.history.last() {
-                // delay of 0 means timeout/unavailable, skip it
-                if history.delay == 0 || history.delay >= 10000 {
-                    continue;
-                }
+        if let Some(proxy_info) = proxies_data.proxies.get(proxy_name)
+            && let Some(history) = proxy_info.history.last()
+        {
+            // delay of 0 means timeout/unavailable, skip it
+            if history.delay == 0 || history.delay >= 10000 {
+                continue;
+            }
 
-                match &best_proxy {
-                    None => best_proxy = Some((proxy_name.clone(), history.delay)),
-                    Some((_, best_delay)) if history.delay < *best_delay => {
-                        best_proxy = Some((proxy_name.clone(), history.delay));
-                    }
-                    _ => {}
+            match &best_proxy {
+                None => best_proxy = Some((proxy_name.clone(), history.delay)),
+                Some((_, best_delay)) if history.delay < *best_delay => {
+                    best_proxy = Some((proxy_name.clone(), history.delay));
                 }
+                _ => {}
             }
         }
     }

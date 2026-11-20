@@ -562,7 +562,7 @@ impl Timer {
 
         match feat::refresh_all_remote_subscriptions().await {
             Ok(all_failed) => {
-                Timer::global().set_subscription_retry(all_failed).await;
+                Self::global().set_subscription_retry(all_failed).await;
                 crate::core::notify::announce(crate::core::notify::Refresh::Profiles);
             }
             Err(e) => logging!(error, Type::Timer, "Subscription refresh task failed: {e:#}"),
@@ -576,7 +576,7 @@ impl Timer {
             Ok(true) => logging!(warn, Type::Timer, "订阅重试仍然全部失败，继续重试"),
             Ok(false) => {
                 logging!(info, Type::Timer, "订阅重试成功，取消重试任务");
-                Timer::global().set_subscription_retry(false).await;
+                Self::global().set_subscription_retry(false).await;
                 crate::core::notify::announce(crate::core::notify::Refresh::Profiles);
             }
             Err(e) => logging!(error, Type::Timer, "Subscription retry task failed: {e:#}"),

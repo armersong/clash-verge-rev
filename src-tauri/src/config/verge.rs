@@ -145,6 +145,16 @@ pub struct IVerge {
     /// 自动刷新订阅服务器列表的间隔（分钟）
     pub auto_subscription_refresh_interval_minutes: Option<u64>,
 
+    /// 自动选节点策略: fastest | region
+    #[serde(skip_serializing_if = "Option::is_none")]
+    #[specta(type = Option<std::string::String>)]
+    pub auto_select_strategy: Option<String>,
+
+    /// region 策略下偏好的地区 ID 列表
+    #[serde(skip_serializing_if = "Option::is_none")]
+    #[specta(type = Option<Vec<std::string::String>>)]
+    pub auto_select_regions: Option<Vec<String>>,
+
     pub enable_builtin_enhanced: Option<bool>,
 
     pub proxy_layout_column: Option<u8>,
@@ -504,6 +514,8 @@ impl IVerge {
         patch_opt_field!(self, patch, auto_delay_detection_interval_minutes);
         patch_opt_field!(self, patch, enable_auto_subscription_refresh);
         patch_opt_field!(self, patch, auto_subscription_refresh_interval_minutes);
+        patch_opt_field!(self, patch, auto_select_strategy);
+        patch_opt_field!(self, patch, auto_select_regions);
         patch_opt_field!(self, patch, enable_builtin_enhanced);
         patch_opt_field!(self, patch, proxy_layout_column);
         patch_opt_field!(self, patch, test_list);

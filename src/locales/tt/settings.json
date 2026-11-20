@@ -417,6 +417,8 @@
         "autoLogClean": "Логларны автоматик чистарту",
         "autoDelayDetection": "Автоматик тоткарлык ачыклау",
         "autoDelayDetectionInterval": "Автоматик тоткарлык ачыклау интервалы",
+        "autoSelectStrategy": "Автоматик сайлау стратегиясе",
+        "autoSelectRegions": "Өстенлекле районнар",
         "autoSubscriptionRefresh": "Auto Subscription Refresh",
         "autoSubscriptionRefreshInterval": "Auto Subscription Refresh Interval",
         "defaultLatencyTest": "Тоткарлануны тикшерү сылтамасы (defaults)",
@@ -426,6 +428,8 @@
         "autoCloseConnections": "Прокси төркеме яисә режимын үзгәрткәндә актив тоташуларны өзү",
         "enableBuiltinEnhanced": "Конфигурация файлы белән туры килә торган өстәмә оптимизация",
         "autoDelayDetection": "Фон режимында хәзерге төен тоткарлыгын периодик тикшерә",
+        "autoSelectStrategy": "Автоматик тоткарлык ачыклау өчен төен сайлау стратегиясе: иң тиз төен яки фәкать өстенлекле районнар эчендәге иң тиз төен",
+        "autoSelectRegions": "Район стратегиясендә исеме сайланган районнарга туры килгән төеннәр гәна кандидат була",
         "autoSubscriptionRefresh": "Periodically refresh the subscription server list to get new servers",
         "defaultLatencyTest": "Бу фәкать клиентның HTTP сораулары тесты өчен кулланыла, конфигурация файлына йогынты ясамый"
       },
@@ -436,6 +440,22 @@
         "autoLogClean": {
           "never": "Беркайчан чистартмаска",
           "retainDays": "{{n}} көн саклау"
+        },
+        "autoSelectStrategy": {
+          "fastest": "Иң тиз",
+          "region": "Район эчендә иң тиз"
+        },
+        "autoSelectRegions": {
+          "hk": "Гонконг",
+          "tw": "Тайвань",
+          "jp": "Япония",
+          "sg": "Сингапур",
+          "us": "АҖШ",
+          "kr": "Корея",
+          "uk": "Бөек Британия",
+          "de": "Германия",
+          "au": "Австралия",
+          "ca": "Канада"
         }
       }
     },

@@ -417,6 +417,8 @@
         "autoLogClean": "로그 자동 정리",
         "autoDelayDetection": "자동 지연 감지",
         "autoDelayDetectionInterval": "자동 지연 감지 간격",
+        "autoSelectStrategy": "자동 노드 선택 전략",
+        "autoSelectRegions": "선호 지역",
         "autoSubscriptionRefresh": "Auto Subscription Refresh",
         "autoSubscriptionRefreshInterval": "Auto Subscription Refresh Interval",
         "defaultLatencyTest": "기본 지연 테스트",
@@ -426,6 +428,8 @@
         "autoCloseConnections": "프록시 그룹 선택 또는 프록시 모드 변경 시 기존 연결을 종료합니다",
         "enableBuiltinEnhanced": "구성 파일에 대한 호환성 처리를 수행합니다",
         "autoDelayDetection": "백그라운드에서 현재 노드의 지연을 주기적으로 검사합니다",
+        "autoSelectStrategy": "자동 지연 감지의 노드 선택 전략: 전체에서 가장 빠른 노드 또는 선호 지역 내에서 가장 빠른 노드를 선택합니다",
+        "autoSelectRegions": "지역 전략에서는 노드 이름이 선택한 지역과 일치하는 노드만 후보로 고려됩니다",
         "autoSubscriptionRefresh": "Periodically refresh the subscription server list to get new servers",
         "defaultLatencyTest": "HTTP 클라이언트 요청 테스트에만 사용되며 구성 파일에는 영향을 주지 않습니다"
       },
@@ -436,6 +440,22 @@
         "autoLogClean": {
           "never": "정리 안 함",
           "retainDays": "{{n}}일 보관"
+        },
+        "autoSelectStrategy": {
+          "fastest": "가장 빠름",
+          "region": "지역 내 가장 빠름"
+        },
+        "autoSelectRegions": {
+          "hk": "홍콩",
+          "tw": "대만",
+          "jp": "일본",
+          "sg": "싱가포르",
+          "us": "미국",
+          "kr": "한국",
+          "uk": "영국",
+          "de": "독일",
+          "au": "오스트레일리아",
+          "ca": "캐나다"
         }
       }
     },

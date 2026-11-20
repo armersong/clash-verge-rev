@@ -417,6 +417,8 @@
         "autoLogClean": "ログを自動的にクリーンアップ",
         "autoDelayDetection": "自動遅延検出",
         "autoDelayDetectionInterval": "自動遅延検出間隔",
+        "autoSelectStrategy": "ノード自動選択戦略",
+        "autoSelectRegions": "優先地域",
         "autoSubscriptionRefresh": "Auto Subscription Refresh",
         "autoSubscriptionRefreshInterval": "Auto Subscription Refresh Interval",
         "defaultLatencyTest": "デフォルトの遅延テストURL",
@@ -426,6 +428,8 @@
         "autoCloseConnections": "プロキシグループで選択されたノードまたはプロキシモードが変更されたときに、既存の接続を閉じます。",
         "enableBuiltinEnhanced": "設定ファイルの互換性処理",
         "autoDelayDetection": "バックグラウンドで現在のノードのレイテンシーを定期的にテストします",
+        "autoSelectStrategy": "自動遅延検出のノード選択戦略：全体で最も速いノード、または優先地域内で最も速いノードを選択",
+        "autoSelectRegions": "地域戦略では、ノード名が選択された地域に一致するノードのみ候補になります",
         "autoSubscriptionRefresh": "Periodically refresh the subscription server list to get new servers",
         "defaultLatencyTest": "HTTPクライアントリクエストテストにのみ使用され、設定ファイルには影響しません。"
       },
@@ -436,6 +440,22 @@
         "autoLogClean": {
           "never": "クリーンアップしない",
           "retainDays": "{{n}}日間保持"
+        },
+        "autoSelectStrategy": {
+          "fastest": "最速",
+          "region": "地域内で最速"
+        },
+        "autoSelectRegions": {
+          "hk": "香港",
+          "tw": "台湾",
+          "jp": "日本",
+          "sg": "シンガポール",
+          "us": "アメリカ",
+          "kr": "韓国",
+          "uk": "イギリス",
+          "de": "ドイツ",
+          "au": "オーストラリア",
+          "ca": "カナダ"
         }
       }
     },

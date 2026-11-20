@@ -417,6 +417,8 @@
         "autoLogClean": "پاکسازی خودکار لاگ",
         "autoDelayDetection": "تشخیص تأخیر خودکار",
         "autoDelayDetectionInterval": "فاصله تشخیص تأخیر خودکار",
+        "autoSelectStrategy": "استراتژی انتخاب خودکار",
+        "autoSelectRegions": "منطقه‌های ترجیحی",
         "autoSubscriptionRefresh": "Auto Subscription Refresh",
         "autoSubscriptionRefreshInterval": "Auto Subscription Refresh Interval",
         "defaultLatencyTest": "آزمون تأخیر پیش‌فرض",
@@ -426,6 +428,8 @@
         "autoCloseConnections": "اتصالات برقرار شده را هنگام تغییر انتخاب گروه پروکسی یا حالت پروکسی خاتمه دهید",
         "enableBuiltinEnhanced": "مدیریت سازگاری برای فایل پیکربندی",
         "autoDelayDetection": "به‌صورت دوره‌ای تأخیر گره فعلی را در پس‌زمینه آزمایش می‌کند",
+        "autoSelectStrategy": "استراتژی انتخاب گره برای تشخیص خودکار تأخیر: سریع‌ترین گره به‌طور کلی یا سریع‌ترین گره در منطقه‌های ترجیحی",
+        "autoSelectRegions": "در استراتژی منطقه، تنها گره‌هایی که نامشان با منطقه‌های انتخاب‌شده همخوانی دارد مورد نظر قرار می‌گیرد",
         "autoSubscriptionRefresh": "Periodically refresh the subscription server list to get new servers",
         "defaultLatencyTest": "فقط برای تست درخواست‌های کلاینت HTTP استفاده می‌شود و بر فایل پیکربندی تأثیری نخواهد داشت"
       },
@@ -436,6 +440,22 @@
         "autoLogClean": {
           "never": "هرگز پاک نکن",
           "retainDays": "نگهداری به مدت {{n}} روز"
+        },
+        "autoSelectStrategy": {
+          "fastest": "سریع‌ترین",
+          "region": "سریع‌ترین در منطقه"
+        },
+        "autoSelectRegions": {
+          "hk": "هونغ کنگ",
+          "tw": "تایوان",
+          "jp": "ژاپن",
+          "sg": "سنگاپور",
+          "us": "ایالات متحده",
+          "kr": "کره",
+          "uk": "بریتانیا",
+          "de": "آلمان",
+          "au": "استرالیا",
+          "ca": "کانادا"
         }
       }
     },

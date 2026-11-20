@@ -417,6 +417,8 @@
         "autoLogClean": "Limpiar registros automáticamente",
         "autoDelayDetection": "Detección automática de latencia",
         "autoDelayDetectionInterval": "Intervalo de detección automática de latencia",
+        "autoSelectStrategy": "Estrategia de selección automática",
+        "autoSelectRegions": "Regiones preferidas",
         "autoSubscriptionRefresh": "Auto Subscription Refresh",
         "autoSubscriptionRefreshInterval": "Auto Subscription Refresh Interval",
         "defaultLatencyTest": "Enlace de prueba de latencia predeterminado",
@@ -426,6 +428,8 @@
         "autoCloseConnections": "Cierra las conexiones establecidas cuando se cambia el nodo seleccionado en el grupo de proxy o el modo de proxy.",
         "enableBuiltinEnhanced": "Procesamiento de compatibilidad de archivos de configuración",
         "autoDelayDetection": "Prueba periódicamente la latencia del nodo actual en segundo plano",
+        "autoSelectStrategy": "Estrategia de selección de nodos para la detección automática de latencia: el nodo más rápido en general o el más rápido dentro de las regiones preferidas",
+        "autoSelectRegions": "Con la estrategia de regiones solo se consideran nodos cuyo nombre coincida con las regiones seleccionadas",
         "autoSubscriptionRefresh": "Periodically refresh the subscription server list to get new servers",
         "defaultLatencyTest": "Solo se utiliza para pruebas de solicitudes de clientes HTTP y no afectará al archivo de configuración."
       },
@@ -436,6 +440,22 @@
         "autoLogClean": {
           "never": "No limpiar",
           "retainDays": "Retener {{n}} días"
+        },
+        "autoSelectStrategy": {
+          "fastest": "Más rápido",
+          "region": "Más rápido en región"
+        },
+        "autoSelectRegions": {
+          "hk": "Hong Kong",
+          "tw": "Taiwán",
+          "jp": "Japón",
+          "sg": "Singapur",
+          "us": "Estados Unidos",
+          "kr": "Corea",
+          "uk": "Reino Unido",
+          "de": "Alemania",
+          "au": "Australia",
+          "ca": "Canadá"
         }
       }
     },

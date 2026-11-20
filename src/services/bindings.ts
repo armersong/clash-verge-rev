@@ -426,6 +426,10 @@ export type IVerge_Deserialize = {
   enable_auto_subscription_refresh?: boolean | null
   /**  自动刷新订阅服务器列表的间隔（分钟） */
   auto_subscription_refresh_interval_minutes?: number | null
+  /**  自动选节点策略: fastest | region */
+  auto_select_strategy?: string | null
+  /**  region 策略下偏好的地区 ID 列表 */
+  auto_select_regions?: string[] | null
   enable_builtin_enhanced?: boolean | null
   proxy_layout_column?: number | null
   test_list?: IVergeTestItem_Deserialize[] | null
@@ -520,6 +524,10 @@ export type IVerge_Serialize = {
   enable_auto_subscription_refresh: boolean | null
   /**  自动刷新订阅服务器列表的间隔（分钟） */
   auto_subscription_refresh_interval_minutes: number | null
+  /**  自动选节点策略: fastest | region */
+  auto_select_strategy?: string
+  /**  region 策略下偏好的地区 ID 列表 */
+  auto_select_regions?: string[]
   enable_builtin_enhanced: boolean | null
   proxy_layout_column: number | null
   test_list: IVergeTestItem_Serialize[] | null

@@ -417,6 +417,8 @@
         "autoLogClean": "Protokolle automatisch bereinigen",
         "autoDelayDetection": "Automatische Latenzprüfung",
         "autoDelayDetectionInterval": "Intervall für automatische Latenzprüfung",
+        "autoSelectStrategy": "Automatische Auswahlstrategie",
+        "autoSelectRegions": "Bevorzugte Regionen",
         "autoSubscriptionRefresh": "Auto Subscription Refresh",
         "autoSubscriptionRefreshInterval": "Auto Subscription Refresh Interval",
         "defaultLatencyTest": "Standard-Testlink",
@@ -426,6 +428,8 @@
         "autoCloseConnections": "Wenn der ausgewählte Knoten in der Proxy-Gruppe oder der Proxy-Modus geändert wird, werden die bestehenden Verbindungen geschlossen.",
         "enableBuiltinEnhanced": "Kompatibilitätsbehandlung der Konfigurationsdatei",
         "autoDelayDetection": "Überprüft regelmäßig im Hintergrund die Latenz des aktuellen Knotens",
+        "autoSelectStrategy": "Knoten-Auswahlstrategie der automatischen Latenzprüfung: schnellster Knoten insgesamt oder nur innerhalb der bevorzugten Regionen",
+        "autoSelectRegions": "Bei der Regionenstrategie werden nur Knoten berücksichtigt, deren Namen zu den gewählten Regionen passen",
         "autoSubscriptionRefresh": "Periodically refresh the subscription server list to get new servers",
         "defaultLatencyTest": "Dies wird nur für HTTP-Client-Anfragentests verwendet und hat keine Auswirkungen auf die Konfigurationsdatei."
       },
@@ -436,6 +440,22 @@
         "autoLogClean": {
           "never": "Nie bereinigen",
           "retainDays": "{{n}} Tage behalten"
+        },
+        "autoSelectStrategy": {
+          "fastest": "Schnellster",
+          "region": "Schnellster in Region"
+        },
+        "autoSelectRegions": {
+          "hk": "Hongkong",
+          "tw": "Taiwan",
+          "jp": "Japan",
+          "sg": "Singapur",
+          "us": "USA",
+          "kr": "Südkorea",
+          "uk": "Großbritannien",
+          "de": "Deutschland",
+          "au": "Australien",
+          "ca": "Kanada"
         }
       }
     },

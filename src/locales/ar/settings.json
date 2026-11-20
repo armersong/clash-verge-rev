@@ -417,6 +417,8 @@
         "autoLogClean": "تنظيف السجلات تلقائيًا",
         "autoDelayDetection": "اكتشاف التأخير التلقائي",
         "autoDelayDetectionInterval": "الفاصل الزمني لاكتشاف التأخير التلقائي",
+        "autoSelectStrategy": "استراتيجية الاختيار التلقائي",
+        "autoSelectRegions": "المناطق المفضلة",
         "autoSubscriptionRefresh": "Auto Subscription Refresh",
         "autoSubscriptionRefreshInterval": "Auto Subscription Refresh Interval",
         "defaultLatencyTest": "اختبار التأخير الافتراضي",
@@ -426,6 +428,8 @@
         "autoCloseConnections": "إنهاء الاتصالات القائمة عند تغيير اختيار مجموعة الوكيل أو وضع الوكيل",
         "enableBuiltinEnhanced": "معالجة توافق ملف التكوين",
         "autoDelayDetection": "يختبر زمن استجابة العقدة الحالية على نحو دوري في الخلفية",
+        "autoSelectStrategy": "استراتيجية اختيار العقدة في اكتشاف التأخير التلقائي: العقدة الأسرع عمومًا أو الأسرع ضمن المناطق المفضلة",
+        "autoSelectRegions": "في استراتيجية المناطق، تُعدّ العُقد التي تطابق أسماؤها المناطق المحددة مرشحة فقط",
         "autoSubscriptionRefresh": "Periodically refresh the subscription server list to get new servers",
         "defaultLatencyTest": "يُستخدم فقط لاختبار طلب HTTP العميل. لن يؤثر على ملف التكوين"
       },
@@ -436,6 +440,22 @@
         "autoLogClean": {
           "never": "عدم التنظيف أبدًا",
           "retainDays": "الاحتفاظ لمدة {{n}} يومًا"
+        },
+        "autoSelectStrategy": {
+          "fastest": "الأسرع",
+          "region": "الأسرع في المنطقة"
+        },
+        "autoSelectRegions": {
+          "hk": "هونغ كونغ",
+          "tw": "تايوان",
+          "jp": "اليابان",
+          "sg": "سنغافورة",
+          "us": "الولايات المتحدة",
+          "kr": "كوريا",
+          "uk": "المملكة المتحدة",
+          "de": "ألمانيا",
+          "au": "أستراليا",
+          "ca": "كندا"
         }
       }
     },

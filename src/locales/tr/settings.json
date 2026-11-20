@@ -417,6 +417,8 @@
         "autoLogClean": "Otomatik Günlük Temizleme",
         "autoDelayDetection": "Otomatik Gecikme Tespiti",
         "autoDelayDetectionInterval": "Otomatik Gecikme Tespiti Aralığı",
+        "autoSelectStrategy": "Otomatik Seçim Stratejisi",
+        "autoSelectRegions": "Tercih Edilen Bölgeler",
         "autoSubscriptionRefresh": "Auto Subscription Refresh",
         "autoSubscriptionRefreshInterval": "Auto Subscription Refresh Interval",
         "defaultLatencyTest": "Varsayılan Gecikme Testi",
@@ -426,6 +428,8 @@
         "autoCloseConnections": "Vekil grup seçimi veya vekil modu değiştiğinde kurulan bağlantıları sonlandır",
         "enableBuiltinEnhanced": "Yapılandırma dosyası için uyumluluk işleme",
         "autoDelayDetection": "Arka planda mevcut düğümün gecikmesini periyodik olarak test eder",
+        "autoSelectStrategy": "Otomatik gecikme tespiti için düğüm seçim stratejisi: genel olarak en hızlı düğüm veya yalnızca tercih edilen bölgeler içindeki en hızlı düğüm",
+        "autoSelectRegions": "Bölge stratejisinde yalnızca adı seçilen bölgelerle eşleşen düğümler aday olarak dikkate alınır",
         "autoSubscriptionRefresh": "Periodically refresh the subscription server list to get new servers",
         "defaultLatencyTest": "Yalnızca HTTP istemci isteği testi için kullanılır ve yapılandırma dosyasında bir fark yaratmaz"
       },
@@ -436,6 +440,22 @@
         "autoLogClean": {
           "never": "Asla Temizleme",
           "retainDays": "{{n}} Gün Sakla"
+        },
+        "autoSelectStrategy": {
+          "fastest": "En Hızlı",
+          "region": "Bölge İçinde En Hızlı"
+        },
+        "autoSelectRegions": {
+          "hk": "Hong Kong",
+          "tw": "Tayvan",
+          "jp": "Japonya",
+          "sg": "Singapur",
+          "us": "Amerika Birleşik Devletleri",
+          "kr": "Kore",
+          "uk": "Birleşik Krallık",
+          "de": "Almanya",
+          "au": "Avustralya",
+          "ca": "Kanada"
         }
       }
     },

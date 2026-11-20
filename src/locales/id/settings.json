@@ -417,6 +417,8 @@
         "autoLogClean": "Pembersihan Log Otomatis",
         "autoDelayDetection": "Deteksi Latensi Otomatis",
         "autoDelayDetectionInterval": "Interval Deteksi Latensi Otomatis",
+        "autoSelectStrategy": "Strategi Pemilihan Otomatis",
+        "autoSelectRegions": "Wilayah Pilihan",
         "autoSubscriptionRefresh": "Auto Subscription Refresh",
         "autoSubscriptionRefreshInterval": "Auto Subscription Refresh Interval",
         "defaultLatencyTest": "Tes Latensi Default",
@@ -426,6 +428,8 @@
         "autoCloseConnections": "Hentikan koneksi yang sudah ada saat pemilihan grup proksi atau mode proksi berubah",
         "enableBuiltinEnhanced": "Penanganan kompatibilitas untuk file konfigurasi",
         "autoDelayDetection": "Secara berkala menguji latensi node saat ini di latar belakang",
+        "autoSelectStrategy": "Strategi pemilihan node untuk deteksi latensi otomatis: node tercepat secara keseluruhan atau tercepat di dalam wilayah pilihan",
+        "autoSelectRegions": "Dengan strategi wilayah, hanya node yang namanya cocok dengan wilayah terpilih yang dipertimbangkan",
         "autoSubscriptionRefresh": "Periodically refresh the subscription server list to get new servers",
         "defaultLatencyTest": "Digunakan hanya untuk pengujian permintaan klien HTTP dan tidak akan mempengaruhi file konfigurasi"
       },
@@ -436,6 +440,22 @@
         "autoLogClean": {
           "never": "Jangan Pernah Bersihkan",
           "retainDays": "Simpan {{n}} Hari"
+        },
+        "autoSelectStrategy": {
+          "fastest": "Tercepat",
+          "region": "Tercepat di Wilayah"
+        },
+        "autoSelectRegions": {
+          "hk": "Hong Kong",
+          "tw": "Taiwan",
+          "jp": "Jepang",
+          "sg": "Singapura",
+          "us": "Amerika Serikat",
+          "kr": "Korea",
+          "uk": "Inggris",
+          "de": "Jerman",
+          "au": "Australia",
+          "ca": "Kanada"
         }
       }
     },

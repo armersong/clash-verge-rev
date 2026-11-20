@@ -417,6 +417,8 @@
         "autoLogClean": "自动清理日志",
         "autoDelayDetection": "自动延迟检测",
         "autoDelayDetectionInterval": "自动延迟检测间隔",
+        "autoSelectStrategy": "自动选节点策略",
+        "autoSelectRegions": "偏好地区",
         "autoSubscriptionRefresh": "Auto Subscription Refresh",
         "autoSubscriptionRefreshInterval": "Auto Subscription Refresh Interval",
         "defaultLatencyTest": "默认测试链接",
@@ -426,6 +428,8 @@
         "autoCloseConnections": "当代理组选中节点或代理模式变动时，关闭已建立的连接",
         "enableBuiltinEnhanced": "配置文件的兼容性处理",
         "autoDelayDetection": "后台定时检测当前节点延迟",
+        "autoSelectStrategy": "自动延迟检测的选节点策略：选择全局最快节点，或仅在偏好地区内选择最快节点",
+        "autoSelectRegions": "地区策略下，节点名称匹配所选地区的节点才会作为候选",
         "autoSubscriptionRefresh": "Periodically refresh the subscription server list to get new servers",
         "defaultLatencyTest": "仅用于 HTTP 客户端请求测试，不会对配置文件产生影响"
       },
@@ -436,6 +440,22 @@
         "autoLogClean": {
           "never": "不清理",
           "retainDays": "保留 {{n}} 天"
+        },
+        "autoSelectStrategy": {
+          "fastest": "速度最快",
+          "region": "地区内最快"
+        },
+        "autoSelectRegions": {
+          "hk": "香港",
+          "tw": "台湾",
+          "jp": "日本",
+          "sg": "新加坡",
+          "us": "美国",
+          "kr": "韩国",
+          "uk": "英国",
+          "de": "德国",
+          "au": "澳大利亚",
+          "ca": "加拿大"
         }
       }
     },

@@ -417,6 +417,8 @@
         "autoLogClean": "自動清理日誌",
         "autoDelayDetection": "自動延遲偵測",
         "autoDelayDetectionInterval": "自動延遲偵測間隔",
+        "autoSelectStrategy": "自動選節點策略",
+        "autoSelectRegions": "偏好地區",
         "autoSubscriptionRefresh": "Auto Subscription Refresh",
         "autoSubscriptionRefreshInterval": "Auto Subscription Refresh Interval",
         "defaultLatencyTest": "預設測試網址",
@@ -426,6 +428,8 @@
         "autoCloseConnections": "當代理組選中節點或代理模式變動時，關閉已建立的連線",
         "enableBuiltinEnhanced": "配置檔案的相容性處理",
         "autoDelayDetection": "在背景定時偵測目前節點延遲",
+        "autoSelectStrategy": "自動延遲偵測的選節點策略：選擇全域最快節點，或僅在偏好地區內選擇最快節點",
+        "autoSelectRegions": "地區策略下，節點名稱符合所選地區的節點才會作為候選",
         "autoSubscriptionRefresh": "Periodically refresh the subscription server list to get new servers",
         "defaultLatencyTest": "僅用於 HTTP 客戶端請求測試，不會對配置檔案產生影響"
       },
@@ -436,6 +440,22 @@
         "autoLogClean": {
           "never": "不清理",
           "retainDays": "保留 {{n}} 天"
+        },
+        "autoSelectStrategy": {
+          "fastest": "速度最快",
+          "region": "地區內最快"
+        },
+        "autoSelectRegions": {
+          "hk": "香港",
+          "tw": "臺灣",
+          "jp": "日本",
+          "sg": "新加坡",
+          "us": "美國",
+          "kr": "韓國",
+          "uk": "英國",
+          "de": "德國",
+          "au": "澳大利亞",
+          "ca": "加拿大"
         }
       }
     },

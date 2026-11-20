@@ -417,6 +417,10 @@
         "autoLogClean": "Limpeza Automática de Logs",
         "autoDelayDetection": "Detecção Automática de Atraso",
         "autoDelayDetectionInterval": "Intervalo da Detecção Automática de Atraso",
+        "autoSelectStrategy": "Estratégia de Seleção Automática",
+        "autoSelectRegions": "Regiões Preferidas",
+        "autoSubscriptionRefresh": "Auto Subscription Refresh",
+        "autoSubscriptionRefreshInterval": "Auto Subscription Refresh Interval",
         "defaultLatencyTest": "Teste de Latência Padrão",
         "defaultLatencyTimeout": "Tempo Limite de Latência Padrão"
       },
@@ -424,6 +428,9 @@
         "autoCloseConnections": "Encerra as conexões estabelecidas quando a seleção do grupo de proxy ou o modo de proxy muda",
         "enableBuiltinEnhanced": "Tratamento de compatibilidade para o arquivo de configuração",
         "autoDelayDetection": "Testa periodicamente a latência do nó atual em segundo plano",
+        "autoSelectStrategy": "Estratégia de seleção de nós para a detecção automática de atraso: o nó mais rápido em geral ou o mais rápido dentro das regiões preferidas",
+        "autoSelectRegions": "Com a estratégia de regiões, apenas nós cujos nomes correspondam às regiões selecionadas são considerados",
+        "autoSubscriptionRefresh": "Periodically refresh the subscription server list to get new servers",
         "defaultLatencyTest": "Usado apenas para testes de requisição do cliente HTTP e não afeta o arquivo de configuração"
       },
       "options": {
@@ -433,6 +440,22 @@
         "autoLogClean": {
           "never": "Nunca Limpar",
           "retainDays": "Manter {{n}} Dias"
+        },
+        "autoSelectStrategy": {
+          "fastest": "Mais Rápido",
+          "region": "Mais Rápido na Região"
+        },
+        "autoSelectRegions": {
+          "hk": "Hong Kong",
+          "tw": "Taiwan",
+          "jp": "Japão",
+          "sg": "Singapura",
+          "us": "Estados Unidos",
+          "kr": "Coreia",
+          "uk": "Reino Unido",
+          "de": "Alemanha",
+          "au": "Austrália",
+          "ca": "Canadá"
         }
       }
     },

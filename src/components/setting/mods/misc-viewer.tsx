@@ -1,4 +1,7 @@
+import CheckIcon from '@mui/icons-material/Check'
+import RemoveIcon from '@mui/icons-material/Remove'
 import {
+  Checkbox,
   InputAdornment,
   List,
   ListItem,
@@ -14,8 +17,35 @@ import { useTranslation } from 'react-i18next'
 import { BaseDialog, DialogRef, Switch, TooltipIcon } from '@/components/base'
 import { useVerge } from '@/hooks/use-verge'
 import { showNotice } from '@/services/notice-service'
+import type { TranslationKey } from '@/types/generated/i18n-keys'
 
 import { useSettingDialog } from '../settings-search-context'
+
+const AUTO_SELECT_REGION_IDS = [
+  'hk',
+  'tw',
+  'jp',
+  'sg',
+  'us',
+  'kr',
+  'uk',
+  'de',
+  'au',
+  'ca',
+]
+
+const AUTO_SELECT_REGION_LABEL_KEYS: Record<string, TranslationKey> = {
+  hk: 'settings.modals.misc.options.autoSelectRegions.hk',
+  tw: 'settings.modals.misc.options.autoSelectRegions.tw',
+  jp: 'settings.modals.misc.options.autoSelectRegions.jp',
+  sg: 'settings.modals.misc.options.autoSelectRegions.sg',
+  us: 'settings.modals.misc.options.autoSelectRegions.us',
+  kr: 'settings.modals.misc.options.autoSelectRegions.kr',
+  uk: 'settings.modals.misc.options.autoSelectRegions.uk',
+  de: 'settings.modals.misc.options.autoSelectRegions.de',
+  au: 'settings.modals.misc.options.autoSelectRegions.au',
+  ca: 'settings.modals.misc.options.autoSelectRegions.ca',
+}
 
 const buildInitialValues = (verge?: IVergeConfig | null) => ({
   appLogLevel: verge?.app_log_level ?? 'warn',
@@ -32,6 +62,8 @@ const buildInitialValues = (verge?: IVergeConfig | null) => ({
     verge?.enable_auto_subscription_refresh ?? false,
   autoSubscriptionRefreshIntervalMinutes:
     verge?.auto_subscription_refresh_interval_minutes ?? 30,
+  autoSelectStrategy: verge?.auto_select_strategy ?? 'fastest',
+  autoSelectRegions: verge?.auto_select_regions ?? [],
   defaultLatencyTest: verge?.default_latency_test || '',
   autoLogClean: verge?.auto_log_clean || 0,
   defaultLatencyTimeout: verge?.default_latency_timeout || 10000,
@@ -68,6 +100,8 @@ export const MiscViewer = forwardRef<DialogRef>((props, ref) => {
         enable_auto_subscription_refresh: values.enableAutoSubscriptionRefresh,
         auto_subscription_refresh_interval_minutes:
           values.autoSubscriptionRefreshIntervalMinutes,
+        auto_select_strategy: values.autoSelectStrategy,
+        auto_select_regions: values.autoSelectRegions,
         default_latency_test: values.defaultLatencyTest,
         default_latency_timeout: values.defaultLatencyTimeout,
         auto_log_clean: values.autoLogClean as any,
@@ -394,6 +428,85 @@ export const MiscViewer = forwardRef<DialogRef>((props, ref) => {
             }}
           />
         </ListItem>
+
+        <ListItem
+          data-setting-target="settings.modals.misc.fields.autoSelectStrategy"
+          sx={{ padding: '5px 2px' }}
+        >
+          <ListItemText
+            primary={t('settings.modals.misc.fields.autoSelectStrategy')}
+            sx={{ maxWidth: 'fit-content' }}
+          />
+          <TooltipIcon
+            title={t('settings.modals.misc.tooltips.autoSelectStrategy')}
+            sx={{ opacity: '0.7' }}
+          />
+          <Select
+            size="small"
+            sx={{ width: 180, marginLeft: 'auto', '> div': { py: '7.5px' } }}
+            value={values.autoSelectStrategy}
+            onChange={(e) =>
+              setValues((v) => ({
+                ...v,
+                autoSelectStrategy: e.target.value as string,
+              }))
+            }
+          >
+            <MenuItem value="fastest">
+              {t('settings.modals.misc.options.autoSelectStrategy.fastest')}
+            </MenuItem>
+            <MenuItem value="region">
+              {t('settings.modals.misc.options.autoSelectStrategy.region')}
+            </MenuItem>
+          </Select>
+        </ListItem>
+
+        {values.autoSelectStrategy === 'region' && (
+          <ListItem
+            data-setting-target="settings.modals.misc.fields.autoSelectRegions"
+            sx={{ padding: '5px 2px' }}
+          >
+            <ListItemText
+              primary={t('settings.modals.misc.fields.autoSelectRegions')}
+              sx={{ maxWidth: 'fit-content' }}
+            />
+            <TooltipIcon
+              title={t('settings.modals.misc.tooltips.autoSelectRegions')}
+              sx={{ opacity: '0.7' }}
+            />
+            <Select
+              multiple
+              size="small"
+              sx={{ width: 220, marginLeft: 'auto' }}
+              value={values.autoSelectRegions}
+              onChange={(e) => {
+                const value = e.target.value
+                const regions =
+                  typeof value === 'string'
+                    ? value.split(',').filter((region) => region !== '')
+                    : value
+                setValues((v) => ({ ...v, autoSelectRegions: regions }))
+              }}
+              renderValue={(selected) =>
+                selected
+                  .map((id) => t(AUTO_SELECT_REGION_LABEL_KEYS[id]))
+                  .join(', ')
+              }
+            >
+              {AUTO_SELECT_REGION_IDS.map((id) => (
+                <MenuItem key={id} value={id}>
+                  <Checkbox
+                    icon={<RemoveIcon />}
+                    checkedIcon={<CheckIcon />}
+                    checked={values.autoSelectRegions.includes(id)}
+                    sx={{ mr: 1, p: 0 }}
+                  />
+                  {t(AUTO_SELECT_REGION_LABEL_KEYS[id])}
+                </MenuItem>
+              ))}
+            </Select>
+          </ListItem>
+        )}
 
         <ListItem
           data-setting-target="settings.modals.misc.fields.defaultLatencyTest"

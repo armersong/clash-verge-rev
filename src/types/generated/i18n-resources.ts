@@ -1123,6 +1123,8 @@ export interface TranslationResources {
             autoDelayDetection: string
             autoDelayDetectionInterval: string
             autoLogClean: string
+            autoSelectRegions: string
+            autoSelectStrategy: string
             autoSubscriptionRefresh: string
             autoSubscriptionRefreshInterval: string
             defaultLatencyTest: string
@@ -1135,6 +1137,22 @@ export interface TranslationResources {
               never: string
               retainDays: string
             }
+            autoSelectRegions: {
+              au: string
+              ca: string
+              de: string
+              hk: string
+              jp: string
+              kr: string
+              sg: string
+              tw: string
+              uk: string
+              us: string
+            }
+            autoSelectStrategy: {
+              fastest: string
+              region: string
+            }
             proxyLayoutColumns: {
               auto: string
             }
@@ -1143,6 +1161,8 @@ export interface TranslationResources {
           tooltips: {
             autoCloseConnections: string
             autoDelayDetection: string
+            autoSelectRegions: string
+            autoSelectStrategy: string
             autoSubscriptionRefresh: string
             defaultLatencyTest: string
             enableBuiltinEnhanced: string
