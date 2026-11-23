@@ -955,4 +955,30 @@ mod tests {
     async fn unknown_api_paths_do_not_match() {
         assert!(request_response("GET", "/api/unknown", &stub_backend()).await.is_none());
     }
+
+    #[tokio::test]
+    async fn api_routes_answer_after_the_commands_branch_rejects() {
+        // Mirrors the composition in utils::server, where the single-instance
+        // routes and the API routes share one filter chain.
+        let commands = warp::path!("commands" / "visible")
+            .and(warp::get())
+            .and_then(|| async { Ok::<_, Rejection>(json_response(StatusCode::OK, &"ok")) });
+        let combined = commands.or(routes(stub_backend())).unify();
+
+        let visible = test::request()
+            .method("GET")
+            .path("/commands/visible")
+            .filter(&combined)
+            .await;
+        assert_eq!(visible.unwrap_or_default().into_body(), "\"ok\"");
+
+        let servers = test::request()
+            .method("GET")
+            .path("/api/servers")
+            .filter(&combined)
+            .await;
+        let response = servers.unwrap_or_default();
+        assert_eq!(response.status(), StatusCode::OK);
+        assert_eq!(json_body(&response.into_body())["groups"][0]["name"], "🚀 节点选择");
+    }
 }

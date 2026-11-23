@@ -67,7 +67,8 @@ escape_json() {
 
 request() {
     local method=$1 path=$2 body=${3:-}
-    local args=(-fsS -X "$method" -H 'Content-Type: application/json')
+    # The local service must never be reached through an HTTP proxy.
+    local args=(-fsS --noproxy '*' -X "$method" -H 'Content-Type: application/json')
     [ -n "$body" ] && args+=(-d "$body")
     curl "${args[@]}" "http://$HOST:$PORT$path"
 }
