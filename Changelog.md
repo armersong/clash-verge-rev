@@ -54,6 +54,7 @@
 <summary><strong> ✨ 新增功能 </strong></summary>
 
 - 新增连接页面按网络协议（TCP/UDP）筛选连接
+- 新增本地控制 API 与配套脚本，可用脚本增删、刷新订阅并切换节点
 
 </details>
 

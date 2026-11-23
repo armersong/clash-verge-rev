@@ -10,7 +10,6 @@ use crate::{
             PROFILE_WRITE_LOCK, profiles_append_item_with_filedata_safe, profiles_patch_item_safe,
             profiles_reorder_safe, profiles_save_file_safe,
         },
-        profiles_append_item_safe,
     },
     core::{CoreManager, handle, timer::Timer, tray::Tray, validate::ValidationOutcome},
     feat,
@@ -71,31 +70,20 @@ pub async fn enhance_profiles() -> CmdResult<ValidationOutcome> {
 #[tracing::instrument(skip_all, level = "info", fields(url = %help::mask_url(&url), uid = tracing::field::Empty))]
 #[specta::specta]
 pub async fn import_profile(url: std::string::String, option: Option<PrfOption>) -> CmdResult {
-    let item = &mut match PrfItem::from_url(&url, None, None, option.as_ref()).await {
-        Ok(it) => it,
-        Err(e) => {
-            logging!(error, Type::Cmd, "[导入订阅] 下载失败: {e:#}");
-            return Err(coded_error("PROFILE_IMPORT_FAILED", profile_import_error(&e)));
+    match feat::import_remote_profile(&url, None, option.as_ref()).await {
+        Ok(uid) => {
+            tracing::Span::current().record("uid", tracing::field::display(uid));
+            Ok(())
         }
-    };
-
-    if let Err(e) = profiles_append_item_safe(item).await {
-        logging!(error, Type::Cmd, "[导入订阅] 保存配置失败: {e:#}");
-        return Err(coded_error("PROFILE_IMPORT_FAILED", e));
+        Err(feat::ImportProfileError::Fetch(err)) => {
+            logging!(error, Type::Cmd, "[导入订阅] 下载失败: {err:#}");
+            Err(coded_error("PROFILE_IMPORT_FAILED", profile_import_error(&err)))
+        }
+        Err(feat::ImportProfileError::Store(err)) => {
+            logging!(error, Type::Cmd, "[导入订阅] 保存配置失败: {err:#}");
+            Err(coded_error("PROFILE_IMPORT_FAILED", err))
+        }
     }
-
-    if let Err(e) = profiles_save_file_safe().await {
-        logging!(error, Type::Cmd, "[导入订阅] 保存配置文件失败: {e:#}");
-        return Err(coded_error("PROFILE_IMPORT_FAILED", e));
-    }
-    logging_error!(Type::Timer, Timer::global().refresh().await);
-
-    if let Some(uid) = &item.uid {
-        tracing::Span::current().record("uid", tracing::field::display(uid));
-        handle::Handle::notify_profile_changed(uid);
-    }
-
-    Ok(())
 }
 
 #[tauri::command]

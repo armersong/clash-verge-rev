@@ -2,13 +2,16 @@ use crate::core::notify::NoticeStatus;
 use crate::core::notify::{Refresh, announce};
 use crate::{
     cmd,
-    config::{Config, PrfItem, PrfOption, profiles::profiles_update_item_safe},
-    core::{CoreManager, handle, tray, validate::ValidationOutcome},
+    config::{
+        Config, PrfItem, PrfOption,
+        profiles::{profiles_append_item_safe, profiles_save_file_safe, profiles_update_item_safe},
+    },
+    core::{CoreManager, handle, timer::Timer, tray, validate::ValidationOutcome},
     process::AsyncHandler,
     utils::help::{mask_err, mask_url},
 };
-use anyhow::{Result, bail};
-use clash_verge_logging::{Type, logging};
+use anyhow::{Result, anyhow, bail};
+use clash_verge_logging::{Type, logging, logging_error};
 use smartstring::alias::String;
 use tauri_plugin_mihomo::models::Proxies;
 
@@ -280,6 +283,40 @@ pub async fn update_profile(uid: &String, option: Option<&PrfOption>, is_mannual
 /// 增强配置
 pub async fn enhance_profiles() -> Result<ValidationOutcome> {
     CoreManager::global().update_config_forced().await
+}
+
+/// Why importing a remote subscription failed.
+#[derive(Debug)]
+pub enum ImportProfileError {
+    /// The subscription could not be downloaded or parsed.
+    Fetch(anyhow::Error),
+    /// The fetched subscription could not be stored locally.
+    Store(anyhow::Error),
+}
+
+/// Downloads a remote subscription and appends it to the profile list.
+///
+/// Returns the uid of the created profile. `name` overrides the display name
+/// derived from the subscription response when absent.
+pub async fn import_remote_profile(
+    url: &str,
+    name: Option<&str>,
+    option: Option<&PrfOption>,
+) -> Result<std::string::String, ImportProfileError> {
+    let mut item = PrfItem::from_url(url, name.map(String::from).as_ref(), None, option)
+        .await
+        .map_err(ImportProfileError::Fetch)?;
+    let uid = item
+        .uid
+        .clone()
+        .ok_or_else(|| ImportProfileError::Fetch(anyhow!("imported profile has no uid")))?;
+    profiles_append_item_safe(&mut item)
+        .await
+        .map_err(ImportProfileError::Store)?;
+    profiles_save_file_safe().await.map_err(ImportProfileError::Store)?;
+    logging_error!(Type::Timer, Timer::global().refresh().await);
+    handle::Handle::notify_profile_changed(&uid);
+    Ok(uid.as_str().to_owned())
 }
 
 /// 刷新所有远程订阅的服务器列表。

@@ -232,7 +232,12 @@ fn start_embedded_server(listener: tokio::net::TcpListener, token: String) {
             Ok::<_, warp::Rejection>(warp::reply::with_status("ok".to_string(), warp::http::StatusCode::OK))
         });
 
-    let commands = auth.clone().and(visible).or(auth.and(scheme)).or(pac);
+    let commands = auth
+        .clone()
+        .and(visible)
+        .or(auth.and(scheme))
+        .or(pac)
+        .or(crate::api::routes(std::sync::Arc::new(crate::api::AppBackend)));
     AsyncHandler::spawn(move || async move {
         warp::serve(commands)
             .incoming(listener)
